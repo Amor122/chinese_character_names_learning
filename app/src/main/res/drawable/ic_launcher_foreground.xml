@@ -1,0 +1,49 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Background circle -->
+    <path
+        android:fillColor="#4CAF50"
+        android:pathData="M54,54m-54,0a54,54 0,1 1,108 0a54,54 0,1 1,-108 0"/>
+    <!-- Child body/head circle -->
+    <path
+        android:fillColor="#FFCC80"
+        android:pathData="M54,38 a14,14 0,1,0 0.1,0"/>
+    <!-- Body - simple shirt -->
+    <path
+        android:fillColor="#2196F3"
+        android:pathData="M40,58 Q40,52 54,52 Q68,52 68,58 L68,78 Q68,82 54,82 Q40,82 40,78 Z"/>
+    <!-- Pencil body -->
+    <path
+        android:fillColor="#FFC107"
+        android:pathData="M75,68 L85,58 L88,61 L78,71 Z"/>
+    <!-- Pencil tip -->
+    <path
+        android:fillColor="#FF5722"
+        android:pathData="M85,58 L88,55 L88,61 Z"/>
+    <!-- Chinese character strokes - 画 -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M46,60 L62,60"/>
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M54,52 L54,80"/>
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M46,68 Q54,64 62,68"/>
+    <!-- Stars decoration -->
+    <path
+        android:fillColor="#FFEB3B"
+        android:pathData="M28,32 L30,36 L34,36 L31,39 L32,43 L28,41 L24,43 L25,39 L22,36 L26,36 Z"/>
+    <path
+        android:fillColor="#FFEB3B"
+        android:pathData="M80,28 L82,32 L86,32 L83,35 L84,39 L80,37 L76,39 L77,35 L74,32 L78,32 Z"/>
+</vector>

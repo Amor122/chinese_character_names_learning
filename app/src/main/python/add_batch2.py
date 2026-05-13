@@ -1,0 +1,273 @@
+# -*- coding: utf-8 -*-
+"""Add more common Chinese characters - batch 2"""
+import sqlite3
+
+DB = r"D:\AS_Projects\MyApplication\app\src\main\assets\characters.db"
+conn = sqlite3.connect(DB)
+cur = conn.cursor()
+
+def ins(ch, py, me=""):
+    try:
+        cur.execute("INSERT OR IGNORE INTO characters VALUES (?,?,?,?)", (ch, py, me, ""))
+    except: pass
+
+batch = """
+新 xin 新
+创 chuang 创造
+发 fa 发展
+展 zhan 展示
+提 ti 提高
+高 gao 高
+大 da 大家
+改 gai 改变
+变 bian 变化
+化 hua 变化
+完 wan 完成
+成 cheng 成功
+为 wei 为了
+提 ti 提
+供 gong 提供
+服 fu 服务
+务 wu 事务
+建 jian 建立
+设 she 设计
+标 biao 标准
+体 ti 体现
+系 xi 关系
+机 ji 机构
+构 gou 构成
+功 gong 功能
+能 neng 能力
+部 bu 部分
+职 zhi 职责
+责 ze 责任
+权 quan 权利
+关 guan 关注
+协 xie 协助
+调 tiao 调节
+配 pei 配合
+合 he 合作
+推 tui 推动
+进 jin 进展
+实 shi 实际
+施 shi 实施
+监 jian 监督
+管 guan 管理
+服 fu 服务
+务 wu 任务
+组 zu 组织
+织 zhi 编织
+程 cheng 程度
+序 xu 顺序
+列 lie 列举
+编 bian 编写
+排 pai 排列
+设 she 设定
+计 ji 计划
+划 hua 划分
+策 ce 策略
+略 lue 战略
+谋 mou 谋虑
+略 lue 谋略
+智 zhi 智慧
+慧 hui 聪慧
+聪 cong 聪明
+明 ming 明亮
+察 cha 观察
+觉 jue 觉悟
+感 gan 感动
+受 shou 感受
+知 zhi 知道
+识 shi 认识
+理 li 理解
+解 jie 解释
+析 xi 分析
+判 pan 判断
+断 duan 断定
+认 ren 认为
+定 ding 确定
+信 xin 相信
+任 ren 任务
+使 shi 使用
+令 ling 命令
+派 pai 派遣
+选 xuan 选择
+举 ju 举动
+措 cuo 措施
+施 shi 施行
+实 shi 实践
+行 xing 行动
+动 dong 运动
+发 fa 发现
+明 ming 明确
+确 que 确定
+保 bao 保持
+护 hu 保护
+持 chi 坚持
+续 xu 继续
+持 chi 支持
+承 cheng 承担
+担 dan 担任
+负 fu 负责
+责 ze 责任
+任 ren 认真
+真 zhen 真实
+诚 cheng 诚实
+信 xin 信用
+靠 kao 依靠
+赖 lai 依赖
+凭 ping 凭借
+据 ju 根据
+证 zheng 证明
+据 ju 证据
+事 shi 事实
+实 shi 实在
+际 ji 实际
+情 qing 情况
+形 xing 形势
+势 shi 趋势
+局 ju 局面
+面 mian 方面
+貌 mao 面貌
+特 te 特别
+色 se 色彩
+影 ying 影响
+响 xiang 反映
+反 fan 反应
+映 ying 映出
+表 biao 表现
+达 da 达到
+到 dao 到达
+造 zao 造就
+就 jiu 就是
+趋 qu 趋势
+势 shi 势力
+之 zhi 之间
+间 jian 间接
+接 jie 接受
+触 chu 感触
+感 gan 感受
+受 shou 承受
+担 dan 担当
+当 dang 当然
+然 ran 然后
+后 hou 后来
+之 zhi 之间
+前 qian 前进
+进 jin 进取
+取 qu 获取
+消 xiao 消失
+除 chu 排除
+减 jian 减少
+少 shao 少量
+多 duo 多数
+量 liang 量度
+化 hua 量化
+积 ji 积累
+累 lei 劳累
+会 hui 汇聚
+集 ji 集体
+合 he 合适
+适 shi 适应
+宜 yi 适宜
+当 dang 当心
+然 ran 然后
+顺 shun 顺利
+畅 chang 畅通
+利 li 利益
+益 yi 好处
+福 fu 幸福
+祉 zhi 祝福
+幸 xing 幸运
+运 yun 运气
+势 shi 势力
+态 tai 态度
+度 du 程度
+量 liang 衡量
+化 hua 变化
+改 gai 改革
+革 ge 革命
+新 xin 新颖
+颖 ying 脱颖而出
+领 ling 领先
+先 xian 首先
+驱 qu 驱动
+逐 zhu 追逐
+追 zhui 追求
+梦 meng 梦想
+想 xiang 想象
+理 li 理想
+念 nian 念想
+总 zong 总计
+结 jie 结果
+合 he 合并
+作 zuo 作业
+品 pin 品质
+味 wei 味道
+声 sheng 声响
+音 yin 音乐
+色 se 彩色
+泽 ze 润泽
+润 run 润泽
+光 guang 光明
+明 ming 明确
+亮 liang 明亮
+清 qing 清楚
+晰 xi 清晰
+楚 chu 清楚
+朗 lang 朗读
+读 du 读诵
+书 shu 书写
+写 xie 写作
+记 ji 记忆
+忆 yi 回忆
+念 nian 思念
+怀 huai 怀念
+感 gan 感受
+慨 kai 感慨
+慨 kai 感叹
+悟 wu 领悟
+察 cha 觉察
+觉 jue 觉醒
+晓 xiao 知晓
+解 jie 解开
+释 shi 解释
+放 fang 放心
+心 xin 心意
+意 yi 意思
+思 si 思想
+考 kao 考虑
+虑 lv 忧虑
+忧 you 忧虑
+愁 chou 忧愁
+恼 nao 烦恼
+怒 nu 愤怒
+气 qi 气势
+势 shi 势能
+力 li 力量
+劲 jin 劲头
+气 qi 气度
+概 gai 气概
+度 du 度量
+量 liang 气量
+"""
+
+lines = batch.strip().split('\n')
+added = 0
+for line in lines:
+    line = line.strip()
+    if not line: continue
+    parts = line.split()
+    if len(parts) >= 2:
+        ch, py = parts[0], parts[1]
+        me = ' '.join(parts[2:]) if len(parts) > 2 else ''
+        if len(ch) == 1:
+            ins(ch, py, me)
+            added += 1
+
+conn.commit()
+cur.execute("SELECT COUNT(*) FROM characters")
+print(f"Total after batch 2: {cur.fetchone()[0]}")
+print(f"Added in this batch: {added}")
+conn.close()
+print("Done!")

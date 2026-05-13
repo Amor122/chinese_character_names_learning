@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <script src="hanzi-writer.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { 
+            width: 100%; 
+            height: 100%; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center;
+            background: #fff;
+            touch-action: none;
+        }
+        #character-target {
+            width: 90vmin;
+            height: 90vmin;
+        }
+        .loading {
+            position: absolute;
+            font-size: 18px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div id="character-target">
+        <div class="loading" id="loading">加载中...</div>
+    </div>
+    <script>
+        var writer = null;
+        var isCharacterReady = false;
+        
+        function log(msg) {
+            console.log('[HanziWriter] ' + msg);
+        }
+        
+        function initCharacter(char, showOutline, showCharacter, strokeColor, outlineColor, autoAnimate) {
+            log('initCharacter called: ' + char);
+            const target = document.getElementById('character-target');
+            const loading = document.getElementById('loading');
+            
+            if (showOutline === undefined) showOutline = true;
+            if (showCharacter === undefined) showCharacter = true;
+            if (strokeColor === undefined) strokeColor = '#4CAF50';
+            if (outlineColor === undefined) outlineColor = '#CCC';
+            if (autoAnimate === undefined) autoAnimate = false;
+            
+            if (loading) loading.style.display = 'block';
+            
+            try {
+                if (!HanziWriter) {
+                    log('HanziWriter not loaded!');
+                    if (window.Android) window.Android.onCharacterError();
+                    return;
+                }
+                
+                log('Creating HanziWriter for: ' + char);
+                
+                isCharacterReady = false;
+                
+                writer = HanziWriter.create('character-target', char, {
+                    width: target.offsetWidth || 300,
+                    height: target.offsetHeight || 300,
+                    padding: 20,
+                    showOutline: showOutline,
+                    showCharacter: showCharacter,
+                    strokeColor: strokeColor,
+                    outlineColor: outlineColor,
+                    radicalColor: strokeColor,
+                    strokeAnimationSpeed: 1,
+                    delayBetweenStrokes: 500,
+                    onLoadCharDataSuccess: function() {
+                        log('Character data loaded successfully');
+                        isCharacterReady = true;
+                        if (loading) loading.style.display = 'none';
+                        if (window.Android) window.Android.onCharacterLoaded();
+                        if (autoAnimate) {
+                            setTimeout(function() {
+                                if (writer && isCharacterReady) {
+                                    playAnimationLoop();
+                                }
+                            }, 500);
+                        }
+                    },
+                    onLoadCharDataError: function(err) {
+                        log('Character data load error: ' + err);
+                        if (loading) {
+                            loading.innerText = '加载失败，请检查网络';
+                            loading.style.color = 'red';
+                        }
+                        if (window.Android) window.Android.onCharacterError();
+                    }
+                });
+                
+                log('HanziWriter created, waiting for data...');
+                
+            } catch (e) {
+                log('Error: ' + e.message);
+                if (window.Android) window.Android.onCharacterError();
+            }
+        }
+        
+        function animate() {
+            log('animate called');
+            if (writer) {
+                writer.animateCharacter({
+                    onComplete: function() {
+                        log('Animation complete');
+                        writer.showCharacter();
+                    }
+                });
+            } else {
+                log('Writer not initialized');
+            }
+        }
+        
+        function playAnimationLoop() {
+            if (writer && isCharacterReady) {
+                writer.animateCharacter({
+                    onComplete: function() {
+                        writer.showCharacter();
+                        setTimeout(function() {
+                            playAnimationLoop();
+                        }, 2000);
+                    }
+                });
+            }
+        }
+        
+        function isLoaded() {
+            return writer !== null && isCharacterReady;
+        }
+        
+        function showOutline() {
+            if (writer) writer.showOutline();
+        }
+        
+        function hideOutline() {
+            if (writer) writer.hideOutline();
+        }
+        
+        function showCharacter() {
+            if (writer) writer.showCharacter();
+        }
+        
+        function hideCharacter() {
+            if (writer) writer.hideCharacter();
+        }
+        
+        function quiz() {
+            if (writer) writer.quiz();
+        }
+        
+        function cancelQuiz() {
+            if (writer) writer.cancelQuiz();
+        }
+        
+        window.onerror = function(msg, url, line, col, error) {
+            log('Error: ' + msg + ' at line ' + line);
+        };
+        
+        log('HanziWriter HTML loaded');
+    </script>
+</body>
+</html>
